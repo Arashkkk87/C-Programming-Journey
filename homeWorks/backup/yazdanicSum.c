@@ -17,42 +17,29 @@ int main(void)
     for (int i = 0; i < bigC + def; i++) SUM[i] = 0;
 
     for ( int i = 0; i < bigC; i++){
-        if (((n - i - 1) < 0) || ((m - i - 1) < 0)){
-            if (A[n - i - 1] < 0){
-                SUM[i] = B[m - i - 1];
-                break;
+        if ( i < n ) SUM[i] += A[n - i - 1];
+        if ( i < m ) SUM[i] += B[m - i - 1];
 
-            } else {
-                SUM[i] = A[n - i - 1];
-                break;
-            }
-        }
-        
-        if ( A[n - i - 1] + B[ m - i - 1] < 10) {
-            SUM[i] = A[n - i - 1] + B[ m - i - 1];
-        }
-        if ( A[n - i - 1] + B[ m - i - 1] >= 10) {
+        if ( SUM[i] >= 10) {
             SUM[i + def] += 1;
-            SUM[i] = A[n - i - 1] + B[ m - i - 1] - 10;
+            SUM[i] -= 10;
         }
     }
+
     lenght = sizeof(SUM)/sizeof(SUM[0]);
     for (int i = 0; i < (lenght)/2; i++){
         SUM[i] += SUM[lenght - i - 1];
         SUM[lenght - i - 1] = SUM[i] - SUM[lenght - i - 1];
         SUM[i] -= SUM[lenght - i - 1];
     }
-    if ( SUM[0] == 0){
-        int i = 0;
-        while(SUM[i] == 0){
-            i++;
-        }
-        int j;
-        j = i;
-        for (int i = j; i < lenght; i++) printf("%d",SUM[i]);
 
-    } else {
-        for (int i = 0; i < lenght; i++) printf("%d",SUM[i]);
+    int i = 0;
+    while (i < lenght && SUM[i] == 0) i++;
+
+    if (i == lenght) printf("0");
+    else {
+        for (; i < lenght; i++) printf("%d",SUM[i]);
     }
+
 return 0;
 }
