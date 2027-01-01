@@ -1,6 +1,7 @@
 #include <stdio.h>
 //Finding armStrong numbers under 1,000,000
 // Armstrong numbers are numbers equal to the sum of their digits, each raised to the power of the number of digits.
+//
 int armStrong (int n);
 
 int main(void){
